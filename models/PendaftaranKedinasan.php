@@ -1,24 +1,17 @@
 <?php
 /**
  * File: models/PendaftaranKedinasan.php
- * Deskripsi: Child class untuk Jalur Pendaftaran Kedinasan
+ * Deskripsi: Child class Jalur Kedinasan dengan Implementasi Polimorfisme Method Abstrak
  */
 
 require_once __DIR__ . '/../abstract/Pendaftaran.php';
 
 class PendaftaranKedinasan extends Pendaftaran {
-    // Properti baru spesifik Jalur Kedinasan
     protected $skIkatanDinas;
     protected $instansiSponsor;
 
-    /**
-     * Constructor untuk memetakan nilai global dan spesifik kedinasan
-     */
     public function __construct($data) {
-        // Memanggil constructor milik parent (Pendaftaran) untuk properti global
         parent::__construct($data);
-        
-        // Memetakan properti spesifik dari kolom database (snake_case ke camelCase)
         $this->skIkatanDinas = $data['sk_ikatan_dinas'] ?? null;
         $this->instansiSponsor = $data['instansi_sponsor'] ?? null;
     }
@@ -27,30 +20,15 @@ class PendaftaranKedinasan extends Pendaftaran {
     // GETTER & SETTER SPESIFIK KEDINASAN
     // ====================================================================
 
-    public function getSkIkatanDinas() {
-        return $this->skIkatanDinas;
-    }
-
-    public function setSkIkatanDinas($skIkatanDinas) {
-        $this->skIkatanDinas = $skIkatanDinas;
-    }
-
-    public function getInstansiSponsor() {
-        return $this->instansiSponsor;
-    }
-
-    public function setInstansiSponsor($instansiSponsor) {
-        $this->instansiSponsor = $instansiSponsor;
-    }
+    public function getSkIkatanDinas() { return $this->skIkatanDinas; }
+    public function setSkIkatanDinas($skIkatanDinas) { $this->skIkatanDinas = $skIkatanDinas; }
+    public function getInstansiSponsor() { return $this->instansiSponsor; }
+    public function setInstansiSponsor($instansiSponsor) { $this->instansiSponsor = $instansiSponsor; }
 
     // ====================================================================
     // METHOD SPESIFIK
     // ====================================================================
 
-    /**
-     * Mengambil semua data pendaftaran dengan jalur 'kedinasan'
-     * @param PDO $db Koneksi database PDO
-     */
     public function getDaftarKedinasan($db) {
         $query = "SELECT * FROM tabel_pendaftaran WHERE jalur_pendaftaran = 'kedinasan'";
         $stmt = $db->prepare($query);
@@ -59,15 +37,26 @@ class PendaftaranKedinasan extends Pendaftaran {
     }
 
     // ====================================================================
-    // IMPLEMENTASI METHOD ABSTRACT (DITAHAN DULU)
+    // OVERRIDING METHOD ABSTRACT
     // ====================================================================
 
+    /**
+     * Jalur Kedinasan: Total biaya = biaya pendaftaran dasar dikali 1.25 (dikenakan pajak/admin instansi)
+     * @return float
+     */
     public function hitungTotalBiaya() {
-        // Logika perhitungan ditahan dulu
+        return $this->biayaPendaftaranDasar * 1.25;
     }
 
+    /**
+     * Mengembalikan informasi unik berupa Objek (OOP)
+     * @return object
+     */
     public function tampilkanInfoJalur() {
-        // Logika tampilan ditahan dulu
+        return (object) [
+            'skIkatanDinas' => $this->skIkatanDinas,
+            'instansiSponsor' => $this->instansiSponsor
+        ];
     }
 }
 ?>
