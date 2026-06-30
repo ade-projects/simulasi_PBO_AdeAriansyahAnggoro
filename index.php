@@ -81,7 +81,6 @@ if ($filter === 'reguler') {
             <span class="navbar-brand mb-0 h1 text-primary fw-bold">
                 <i class="bi bi-mortarboard-fill"></i> Sistem Manajemen PMB Jalur Spesifik
             </span>
-            <span class="text-muted fw-semibold">Ade Ariansyah Anggoro - TRPL 1B</span>
         </div>
     </nav>
 
