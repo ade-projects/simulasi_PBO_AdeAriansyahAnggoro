@@ -7,8 +7,8 @@
 class Database {
     private $host = "localhost";
     private $db_name = "DB_SIMULASI_PBO_TRPL1B_AdeAriansyahAnggoro";
-    private $username = "root"; // Silakan sesuaikan dengan username MySQL Anda
-    private $password = "";     // Silakan sesuaikan dengan password MySQL Anda
+    private $username = "dev"; // Silakan sesuaikan dengan username MySQL Anda
+    private $password = "dev";     // Silakan sesuaikan dengan password MySQL Anda
     public $conn;
 
     /**
